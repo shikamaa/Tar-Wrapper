@@ -1,27 +1,22 @@
 #!/usr/bin/env python3 
-
 import subprocess
 import sys
 from datetime import datetime
 
 PROJECT = sys.argv[1]
-
 DATE = datetime.today().strftime("%Y-%m-%d_%H-%M")
 FILENAME = f"{PROJECT}_{DATE}.tar.gz"
 
-COMMAND = [
-    "tar",
-    "-czvf",
-    FILENAME,
-]
+COMMAND = ["tar", "-czvf", FILENAME]
 
-EXCLUDE = [
+EXCLUDE = (
     ".venv",
     ".git",
     ".env",
     "*.pyc",
     "__pycache__",
-]
+    ".pytest_cache"
+)
 
 for file in EXCLUDE:
     COMMAND.append(f"--exclude={file}")

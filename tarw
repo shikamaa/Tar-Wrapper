@@ -2,8 +2,13 @@
 import subprocess
 import sys
 from datetime import datetime
+import os
 
 PROJECT = sys.argv[1]
+
+if not os.path.isdir(f"./{PROJECT}"):
+    raise SystemExit(f"There is not directory <{PROJECT}>")
+
 DATE = datetime.today().strftime("%Y-%m-%d_%H-%M")
 FILENAME = f"{PROJECT}_{DATE}.tar.gz"
 
@@ -22,5 +27,8 @@ for file in EXCLUDE:
     COMMAND.append(f"--exclude={file}")
 
 COMMAND.append(PROJECT)
-
-subprocess.run(COMMAND, check=True)
+try:
+    subprocess.run(COMMAND, check=True)
+except subprocess.CalledProcessError as error:
+    print(error.cmd)
+    print("Return code: ", error.returncode)
